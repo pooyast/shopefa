@@ -10,6 +10,7 @@ const nav = document.querySelector("#bottom-nav");
 const overlayRoot = document.querySelector("#overlay-root");
 const toast = document.querySelector("#toast");
 const APP_VERSION = "1.0.0";
+const TOMAN_SCALE = 1000;
 
 const state = {
   products,
@@ -35,7 +36,7 @@ const state = {
 
 const number = value => new Intl.NumberFormat("fa-IR").format(value);
 const persianDigits = value => String(value).replace(/\d/g, digit => "۰۱۲۳۴۵۶۷۸۹"[digit]);
-const money = value => new Intl.NumberFormat("fa-IR", { style: "currency", currency: "USD", currencyDisplay: "name", maximumFractionDigits: 0 }).format(value);
+const money = value => `${number(value * TOMAN_SCALE)} تومان`;
 const icon = (name, classes = "icon") => `<img class="${classes}" src="./vendor/lucide/${name}.svg" alt="" aria-hidden="true">`;
 const productById = id => products.find(product => product.id === id);
 
