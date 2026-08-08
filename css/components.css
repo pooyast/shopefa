@@ -234,6 +234,7 @@
 .menu-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--surface); }
 .menu-row span { font-size: 14px; font-weight: 600; }
 .menu-row .icon--small { opacity: .55; }
+.app-version { margin: 14px 0 0; color: var(--text-secondary); font-size: 12px; font-variant-numeric: tabular-nums; text-align: center; }
 .page-shell > .product-grid, .detail-content > .product-grid { padding: 0; }
 
 :root[data-theme="dark"] .icon:not(.icon--white):not(.rating-star) { filter: brightness(0) invert(1); }

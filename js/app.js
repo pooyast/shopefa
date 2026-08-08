@@ -9,6 +9,7 @@ const content = document.querySelector("#app-content");
 const nav = document.querySelector("#bottom-nav");
 const overlayRoot = document.querySelector("#overlay-root");
 const toast = document.querySelector("#toast");
+const APP_VERSION = "1.0.0";
 
 const state = {
   products,
@@ -174,7 +175,7 @@ function cartPage() {
 function profilePage() {
   const rows = [["user-round", "Personal Information"], ["receipt", "Orders"], ["map-pin", "Addresses"], ["credit-card", "Payment Methods"], ["settings", "Settings"]];
   const nextTheme = state.theme === "dark" ? "Light" : "Dark";
-  return `<div class="page page-shell">${screenHeader("Profile")}<section class="profile-card"><div class="avatar">PS</div><h2>Pooya Setayesh</h2><p>shopper@example.com</p></section><div class="menu-list"><button class="menu-row" data-theme-toggle aria-label="Switch to ${nextTheme.toLowerCase()} mode"><span class="menu-icon">${icon(state.theme === "dark" ? "sun" : "moon", "icon icon--small")}</span><span>${nextTheme} mode</span>${icon("chevron-right", "icon icon--small")}</button>${rows.map(([rowIcon, label]) => `<button class="menu-row" data-profile-row="${label}"><span class="menu-icon">${icon(rowIcon, "icon icon--small")}</span><span>${label}</span>${icon("chevron-right", "icon icon--small")}</button>`).join("")}</div></div>`;
+  return `<div class="page page-shell">${screenHeader("Profile")}<section class="profile-card"><div class="avatar">PS</div><h2>Pooya Setayesh</h2><p>shopper@example.com</p></section><div class="menu-list"><button class="menu-row" data-theme-toggle aria-label="Switch to ${nextTheme.toLowerCase()} mode"><span class="menu-icon">${icon(state.theme === "dark" ? "sun" : "moon", "icon icon--small")}</span><span>${nextTheme} mode</span>${icon("chevron-right", "icon icon--small")}</button>${rows.map(([rowIcon, label]) => `<button class="menu-row" data-profile-row="${label}"><span class="menu-icon">${icon(rowIcon, "icon icon--small")}</span><span>${label}</span>${icon("chevron-right", "icon icon--small")}</button>`).join("")}</div><p class="app-version" aria-label="Application version ${APP_VERSION}">Version ${APP_VERSION}</p></div>`;
 }
 
 function detailPage() {
