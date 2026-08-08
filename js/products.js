@@ -111,10 +111,28 @@ const specValues = {
 const translateSpecs = specs => Object.fromEntries(Object.entries(specs).map(([key, value]) => [specKeys[key] || key, specValues[value] || value]));
 const persianDigits = value => String(value).replace(/\d/g, digit => "۰۱۲۳۴۵۶۷۸۹"[digit]);
 
+// Prices are stored in thousands of Iranian Tomans and benchmarked against
+// comparable midrange and premium products in the Iranian retail market.
+const tomanPrices = {
+  headphones: [43120, 49000], sneakers: [6490, 7590], smartwatch: [38980, 42900],
+  lamp: [3850, 4600], handbag: [14900, 17500], cosmetics: [2850, 3450],
+  laptop: [85590, 91900], chair: [24900, 29800], "suede-tote": [11800, 14200],
+  "leather-crossbody": [9750, 11900], "evening-clutch": [7850, 9500], "wireless-earbuds": [6700, 7200],
+  "creator-tablet": [59900, 67500], "fitness-watch": [5270, 6150], "floor-lamp": [8900, 10500],
+  "accent-chair": [18700, 22000], "ceramic-vase": [2650, 3200], "hydration-serum": [1450, 1750],
+  "velvet-compact": [1180, 1450], "botanical-mist": [890, 1100], "running-shoes": [8950, 10500],
+  "court-sneakers": [6750, 7900], "trail-sneakers": [10800, 12900], "leather-wallet": [3650, 4350],
+  "strap-watch": [12900, 15300], "carry-pouch": [4450, 5350],
+};
+
 export const products = catalogProducts.map(product => {
   const copy = categoryCopy[product.category];
+  const [price, oldPrice] = tomanPrices[product.id];
   return {
     ...product,
+    price,
+    oldPrice,
+    discount: Math.round((1 - price / oldPrice) * 100),
     name: productNames[product.id],
     brand: productBrands[product.id],
     description: copy[0],
