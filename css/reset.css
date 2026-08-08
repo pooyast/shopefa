@@ -1,3 +1,10 @@
+@font-face { font-family: "Modam"; src: url("../Fonts/Modam-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Modam"; src: url("../Fonts/Modam-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Modam"; src: url("../Fonts/Modam-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Modam"; src: url("../Fonts/Modam-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Modam"; src: url("../Fonts/Modam-ExtraBold.ttf") format("truetype"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Modam"; src: url("../Fonts/Modam-Black.ttf") format("truetype"); font-weight: 900; font-style: normal; font-display: swap; }
+
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body, h1, h2, h3, p { margin: 0; }

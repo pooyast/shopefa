@@ -1,18 +1,18 @@
 export const categories = [
-  { id: "fashion", name: "Fashion", icon: "shirt", description: "Style essentials" },
-  { id: "electronics", name: "Electronics", icon: "laptop", description: "Smart everyday tech" },
-  { id: "home", name: "Home & Living", icon: "armchair", description: "Comfortable spaces" },
-  { id: "beauty", name: "Beauty", icon: "spray-can", description: "Daily rituals" },
-  { id: "sport", name: "Sport", icon: "footprints", description: "Move with ease" },
-  { id: "accessories", name: "Accessories", icon: "shopping-bag", description: "Finishing touches" },
+  { id: "fashion", name: "مد و پوشاک", icon: "shirt", description: "انتخاب‌های خوش‌پوش" },
+  { id: "electronics", name: "کالای دیجیتال", icon: "laptop", description: "فناوری هوشمند روزمره" },
+  { id: "home", name: "خانه و زندگی", icon: "armchair", description: "فضایی گرم و راحت" },
+  { id: "beauty", name: "زیبایی", icon: "spray-can", description: "مراقبت روزانه" },
+  { id: "sport", name: "ورزش", icon: "footprints", description: "حرکت با آسودگی" },
+  { id: "accessories", name: "اکسسوری", icon: "shopping-bag", description: "جزئیات تکمیل‌کننده" },
 ];
 
 export const brands = [
-  { id: "auralis", name: "Auralis", mark: "A" },
-  { id: "noma", name: "Noma", mark: "N" },
-  { id: "forma", name: "Forma", mark: "F" },
-  { id: "elan", name: "Élan", mark: "É" },
-  { id: "arc", name: "Arc", mark: "A" },
+  { id: "auralis", name: "اورالیس", mark: "ا" },
+  { id: "noma", name: "نوما", mark: "ن" },
+  { id: "forma", name: "فرما", mark: "ف" },
+  { id: "elan", name: "الان", mark: "ا" },
+  { id: "arc", name: "آرک", mark: "آ" },
 ];
 
 const catalogProducts = [
@@ -45,38 +45,87 @@ const catalogProducts = [
 ];
 
 const productBrands = {
-  headphones: "Auralis",
-  smartwatch: "Auralis",
-  sneakers: "Noma",
-  handbag: "Noma",
-  lamp: "Forma",
-  chair: "Forma",
-  cosmetics: "Élan",
-  laptop: "Arc",
-  "suede-tote": "Noma",
-  "leather-crossbody": "Noma",
-  "evening-clutch": "Noma",
-  "wireless-earbuds": "Auralis",
-  "creator-tablet": "Arc",
-  "fitness-watch": "Auralis",
-  "floor-lamp": "Forma",
-  "accent-chair": "Forma",
-  "ceramic-vase": "Forma",
-  "hydration-serum": "Élan",
-  "velvet-compact": "Élan",
-  "botanical-mist": "Élan",
-  "running-shoes": "Noma",
-  "court-sneakers": "Noma",
-  "trail-sneakers": "Noma",
-  "leather-wallet": "Noma",
-  "strap-watch": "Auralis",
-  "carry-pouch": "Noma",
+  headphones: "اورالیس", smartwatch: "اورالیس", sneakers: "نوما", handbag: "نوما",
+  lamp: "فرما", chair: "فرما", cosmetics: "الان", laptop: "آرک",
+  "suede-tote": "نوما", "leather-crossbody": "نوما", "evening-clutch": "نوما",
+  "wireless-earbuds": "اورالیس", "creator-tablet": "آرک", "fitness-watch": "اورالیس",
+  "floor-lamp": "فرما", "accent-chair": "فرما", "ceramic-vase": "فرما",
+  "hydration-serum": "الان", "velvet-compact": "الان", "botanical-mist": "الان",
+  "running-shoes": "نوما", "court-sneakers": "نوما", "trail-sneakers": "نوما",
+  "leather-wallet": "نوما", "strap-watch": "اورالیس", "carry-pouch": "نوما",
 };
 
-export const products = catalogProducts.map(product => ({ ...product, brand: productBrands[product.id] }));
+const productNames = {
+  headphones: "هدفون حذف نویز", sneakers: "کتانی روزمره پریمیوم", smartwatch: "ساعت هوشمند کلاسیک",
+  lamp: "چراغ رومیزی با نور ملایم", handbag: "کیف دستی چرمی ساختارمند", cosmetics: "مجموعه درخشش و زیبایی",
+  laptop: "لپ‌تاپ فوق‌باریک قدرتمند", chair: "صندلی راحتی بوکله ابری", "suede-tote": "کیف روزمره جیر نرم",
+  "leather-crossbody": "کیف دوشی چرمی مینیمال", "evening-clutch": "کیف مجلسی فرم‌دار", "wireless-earbuds": "ایرباد بی‌سیم استودیویی",
+  "creator-tablet": "تبلت همراه برای خلاقیت", "fitness-watch": "ساعت هوشمند پایش سلامت", "floor-lamp": "چراغ ایستاده قوسی",
+  "accent-chair": "صندلی دکوراتیو کتان منحنی", "ceramic-vase": "گلدان سرامیکی فرم‌دار", "hydration-serum": "سرم آبرسان عمیق صورت",
+  "velvet-compact": "پنکیک صورت با نمای مخملی", "botanical-mist": "اسپری گیاهی صورت", "running-shoes": "کفش دویدن واکنش‌گرا",
+  "court-sneakers": "کتانی کلاسیک کورت", "trail-sneakers": "کتانی مسیرهای ناهموار", "leather-wallet": "کیف کارت چرمی باریک",
+  "strap-watch": "ساعت بند چرمی اصیل", "carry-pouch": "کیف کوچک روزمره",
+};
+
+const categoryCopy = {
+  fashion: ["طراحی ماندگار و کاربردی برای استفاده هر روز، با جزئیاتی ظریف و کیفیتی که در نگاه اول دیده می‌شود.", "فرم متعادل و فضای داخلی کاربردی، وسایل ضروری را مرتب و همیشه در دسترس نگه می‌دارد.", "متریال بادوام و پرداخت دقیق، این محصول را به انتخابی مطمئن برای موقعیت‌های روزمره و رسمی تبدیل می‌کند."],
+  electronics: ["ترکیبی از طراحی مینیمال، عملکرد روان و فناوری هوشمند برای همراهی مطمئن در طول روز.", "سخت‌افزار دقیق و کنترل‌های ساده، تجربه‌ای سریع و بی‌دردسر برای کار، سرگرمی و ارتباط فراهم می‌کنند.", "بدنه خوش‌ساخت و باتری قابل‌اعتماد برای استفاده طولانی طراحی شده‌اند تا هر روز با خیال راحت از آن استفاده کنید."],
+  home: ["طراحی آرام و مجسمه‌گون برای افزودن گرما، راحتی و شخصیت به فضای خانه.", "فرم سنجیده و متریال باکیفیت، حضور چشم‌نوازی ایجاد می‌کنند بدون اینکه بر دیگر عناصر فضا غلبه کنند.", "ساخت بادوام و ابعاد متعادل، این محصول را برای اتاق نشیمن، اتاق خواب یا فضای کار مناسب می‌کند."],
+  beauty: ["فرمولی ملایم برای مراقبت روزانه که به حفظ لطافت، شادابی و تعادل طبیعی پوست کمک می‌کند.", "بافت سبک و استفاده آسان، محصول را به‌خوبی با مراحل دیگر روتین مراقبت و آرایش هماهنگ می‌کند.", "برای استفاده منظم در طول روز طراحی شده تا ظاهری طبیعی و احساسی خوشایند روی پوست باقی بگذارد."],
+  sport: ["طراحی سبک و پشتیبان برای حرکت راحت، از پیاده‌روی روزانه تا تمرین‌های پرانرژی.", "رویه تنفس‌پذیر و زیره نرم، پایداری و آسایش لازم را در استفاده طولانی فراهم می‌کنند.", "کشش مطمئن و فرم همه‌کاره باعث می‌شود این کفش برای فعالیت ورزشی و استایل روزمره مناسب باشد."],
+  accessories: ["اکسسوری‌ای ظریف و کاربردی با طراحی ماندگار برای تکمیل استایل روزانه.", "ساخت دقیق و چیدمان هوشمند، نیازهای ضروری را بدون حجم اضافه در دسترس نگه می‌دارد.", "متریال باکیفیت و جزئیات بادوام، ظاهر زیبای محصول را در استفاده طولانی حفظ می‌کنند."],
+};
+
+const specKeys = {
+  Material: "جنس", Battery: "باتری", Connectivity: "اتصال", Upper: "رویه", Sole: "زیره", Fit: "قالب",
+  Case: "قاب", Display: "نمایشگر", Resistance: "مقاومت", Light: "نور", Height: "ارتفاع", Closure: "بسته‌شدن",
+  Width: "عرض", Finish: "نما", Skin: "نوع پوست", Volume: "حجم", Memory: "حافظه", Storage: "فضای ذخیره‌سازی",
+  Upholstery: "روکش", Frame: "فریم", Lining: "آستر", Strap: "بند", Exterior: "رویه بیرونی", Audio: "صدا",
+  Charging: "شارژ", Stylus: "قلم", Sensors: "حسگرها", Formula: "فرمول", Coverage: "پوشانندگی", Weight: "وزن",
+  Use: "کاربرد", Cushioning: "کفی", Drop: "اختلاف ارتفاع", Outsole: "زیره بیرونی", Protection: "محافظت",
+  Capacity: "ظرفیت", Movement: "موتور",
+};
+
+const specValues = {
+  "Aluminum & memory foam": "آلومینیوم و فوم حافظه‌دار", "38 hours": "۳۸ ساعت", "Bluetooth 5.3": "بلوتوث ۵٫۳",
+  "Breathable knit": "بافت تنفس‌پذیر", "Cushioned rubber": "لاستیک بالشتک‌دار", "True to size": "استاندارد",
+  "40 mm steel": "فولاد ۴۰ میلی‌متری", AMOLED: "امولد", "5 ATM": "۵ اتمسفر", "Powder-coated metal": "فلز با پوشش پودری",
+  "Warm LED": "ال‌ای‌دی گرم", "31 cm": "۳۱ سانتی‌متر", "Full-grain leather": "چرم تمام‌دانه", "Magnetic flap": "درپوش آهنربایی",
+  "Natural glow": "درخشش طبیعی", "All skin types": "همه انواع پوست", "30 ml": "۳۰ میلی‌لیتر", "14-inch IPS": "آی‌پی‌اس ۱۴ اینچ",
+  "16 GB": "۱۶ گیگابایت", "512 GB SSD": "حافظه اس‌اس‌دی ۵۱۲ گیگابایت", "Textured bouclé": "بوکله بافت‌دار", "Solid wood": "چوب یکپارچه",
+  "84 cm": "۸۴ سانتی‌متر", "Premium suede": "جیر مرغوب", "Cotton blend": "ترکیب پنبه", "29 cm": "۲۹ سانتی‌متر",
+  "Adjustable 110–128 cm": "قابل تنظیم از ۱۱۰ تا ۱۲۸ سانتی‌متر", "22 cm": "۲۲ سانتی‌متر", "Smooth leather": "چرم صاف",
+  "Concealed magnetic": "آهنربایی مخفی", "25 cm": "۲۵ سانتی‌متر", "30 hours with case": "۳۰ ساعت با محفظه", "Adaptive ANC": "حذف نویز تطبیقی",
+  "USB-C & wireless": "یواس‌بی سی و بی‌سیم", "12.4-inch IPS": "آی‌پی‌اس ۱۲٫۴ اینچ", "8 GB": "۸ گیگابایت", "Pressure-sensitive": "حساس به فشار",
+  "Heart rate & SpO₂": "ضربان قلب و اکسیژن خون", "7 days": "۷ روز", "Powder-coated steel": "فولاد با پوشش پودری",
+  "Dimmable warm LED": "ال‌ای‌دی گرم با نور قابل تنظیم", "158 cm": "۱۵۸ سانتی‌متر", "Woven linen": "کتان بافته‌شده", "Kiln-dried wood": "چوب خشک‌شده در کوره",
+  "72 cm": "۷۲ سانتی‌متر", "Glazed stoneware": "سرامیک لعاب‌دار", "Hand-applied matte": "مات دست‌ساز", "28 cm": "۲۸ سانتی‌متر",
+  "Fragrance-free": "بدون رایحه", "Normal to dry": "معمولی تا خشک", "Sheer to light": "شفاف تا سبک", "Soft velvet": "مخملی نرم",
+  "10 g": "۱۰ گرم", "Alcohol-free": "بدون الکل", "Face & neck": "صورت و گردن", "80 ml": "۸۰ میلی‌لیتر",
+  "Engineered mesh": "مش مهندسی‌شده", "Responsive foam": "فوم واکنش‌گرا", "8 mm": "۸ میلی‌متر", "Premium synthetic": "مواد مصنوعی مرغوب",
+  "Rubber cupsole": "زیره لاستیکی قالبی", "Reinforced mesh": "مش تقویت‌شده", "Multi-surface rubber": "لاستیک چندسطحی", "Raised toe guard": "محافظ برجسته پنجه",
+  "6 cards": "۶ کارت", "10.5 cm": "۱۰٫۵ سانتی‌متر", "38 mm stainless steel": "فولاد ضدزنگ ۳۸ میلی‌متری", "Japanese quartz": "کوارتز ژاپنی",
+  "3 ATM": "۳ اتمسفر", "Textured leather": "چرم بافت‌دار", "Metal zip": "زیپ فلزی", "19 cm": "۱۹ سانتی‌متر",
+};
+
+const translateSpecs = specs => Object.fromEntries(Object.entries(specs).map(([key, value]) => [specKeys[key] || key, specValues[value] || value]));
+const persianDigits = value => String(value).replace(/\d/g, digit => "۰۱۲۳۴۵۶۷۸۹"[digit]);
+
+export const products = catalogProducts.map(product => {
+  const copy = categoryCopy[product.category];
+  return {
+    ...product,
+    name: productNames[product.id],
+    brand: productBrands[product.id],
+    description: copy[0],
+    descriptionDetails: copy.slice(1),
+    specs: translateSpecs(product.specs),
+    sizes: product.sizes.map(size => persianDigits(size.replace(" GB", " گیگابایت"))),
+  };
+});
 
 export const slides = [
-  { image: "./assets/images/hero-handbag.png", kicker: "NEW COLLECTION", title: "Timeless Style,\nMade for You", description: "Discover our latest collection\nfor a better everyday.", category: "fashion" },
-  { image: "./assets/images/hero-watch.png", kicker: "MODERN CLASSICS", title: "Quiet Design,\nSmarter Days", description: "Thoughtful technology with\na timeless point of view.", category: "electronics" },
-  { image: "./assets/images/hero-lamp.png", kicker: "WARMER SPACES", title: "Soft Light,\nBeautiful Living", description: "Sculptural pieces for calm,\ncomfortable rooms.", category: "home" },
+  { image: "./assets/images/hero-handbag.png", kicker: "مجموعه جدید", title: "استایلی ماندگار،\nبرای شما", description: "تازه‌ترین انتخاب‌ها برای\nروزهایی بهتر.", category: "fashion" },
+  { image: "./assets/images/hero-watch.png", kicker: "کلاسیک مدرن", title: "طراحی آرام،\nروزهایی هوشمندتر", description: "فناوری سنجیده با\nنگاهی ماندگار.", category: "electronics" },
+  { image: "./assets/images/hero-lamp.png", kicker: "فضایی گرم‌تر", title: "نور ملایم،\nزندگی زیباتر", description: "فرم‌های چشم‌نواز برای\nاتاق‌هایی آرام و راحت.", category: "home" },
 ];

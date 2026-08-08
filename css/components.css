@@ -237,6 +237,33 @@
 .app-version { margin: 14px 0 0; color: var(--text-secondary); font-size: 12px; font-variant-numeric: tabular-nums; text-align: center; }
 .page-shell > .product-grid, .detail-content > .product-grid { padding: 0; }
 
+[dir="rtl"] .hero-track { direction: ltr; }
+[dir="rtl"] .hero-copy { direction: rtl; padding-right: clamp(26px, 6.4vw, 54px); padding-left: 0; text-align: right; }
+[dir="rtl"] .hero-kicker,
+[dir="rtl"] .hero h1,
+[dir="rtl"] .section-heading h2,
+[dir="rtl"] .product-name,
+[dir="rtl"] .detail-content h1,
+[dir="rtl"] .sheet-header h2,
+[dir="rtl"] .service-features h2,
+[dir="rtl"] .detail-description h2,
+[dir="rtl"] .spec-list h2 { letter-spacing: 0; }
+[dir="rtl"] .category-tile,
+[dir="rtl"] .category-tile-copy,
+[dir="rtl"] .menu-row { text-align: right; }
+[dir="rtl"] .spec-table th,
+[dir="rtl"] .spec-table td { text-align: right; }
+[dir="rtl"] .spec-table td { border-right: 1px solid var(--border); border-left: 0; }
+[dir="rtl"] .switch-track::after { right: 3px; left: auto; }
+[dir="rtl"] .switch input:checked + .switch-track::after { transform: translateX(-18px); }
+[dir="rtl"] .breadcrumb-current { padding-right: 5px; padding-left: 0; }
+[dir="rtl"] .price,
+[dir="rtl"] .old-price,
+[dir="rtl"] .detail-price,
+[dir="rtl"] .rating-row,
+[dir="rtl"] .cart-price,
+[dir="rtl"] .nav-count { direction: ltr; font-variant-numeric: tabular-nums; }
+
 :root[data-theme="dark"] .icon:not(.icon--white):not(.rating-star) { filter: brightness(0) invert(1); }
 :root[data-theme="dark"] .search-icon { filter: brightness(0) invert(1); }
 :root[data-theme="dark"] .rating-star { filter: invert(65%) sepia(91%) saturate(2450%) hue-rotate(358deg) brightness(103%); }
